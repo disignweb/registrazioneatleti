@@ -1,0 +1,19 @@
+{
+  "name": "registrazioneatleti-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend con accesso Google e archivio PostgreSQL per SportManager",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "google-auth-library": "^9.15.1",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  }
+}

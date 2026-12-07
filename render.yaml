@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: registrazione-atleti
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GOOGLE_CLIENT_ID
+        value: 638709848197-qqn3vmcurbshjj2f5s1ghnjpn686ags3.apps.googleusercontent.com
+      - key: ALLOWED_EMAIL
+        value: mydark92@gmail.com
+      - key: APP_ORIGIN
+        value: https://registrazione-atleti.onrender.com
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: registrazione-atleti-db
+          property: connectionString
+
+databases:
+  - name: registrazione-atleti-db
+    plan: free
+    databaseName: registrazioneatleti
+    user: sportmanager
